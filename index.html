@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог хаусанской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+      .header-inner { flex-wrap: wrap; gap: 4px 16px; }
+      .header-stats { white-space: normal; text-align: right; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">Untold Archive</a>
+      <div class="header-stats">4 раздела · 10 писателей · 13 произведений</div>
+    </div>
+  </header>
+
+  <main>
+    <header class="hero">
+      <div class="container">
+        <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+        <h1 class="hero-title">Каталог хаусанской литературы</h1>
+        <p class="hero-lead">Систематизированное собрание на русском языке в четырёх уровнях: эпохи и
+        литературные разделы хаусанской письменности — от рукописной традиции аджами до литературы рынка
+        Кано, писатели и их главные произведения.</p>
+        <nav class="toc-nav" aria-label="Оглавление">
+          <a href="#ha-ajami">Аджами: рукописная классика</a>
+          <a href="#ha-contest">Конкурс 1933 года и рождение романа</a>
+          <a href="#ha-independence">От независимости к новой волне</a>
+          <a href="#ha-kano">Литература рынка Кано</a>
+        </nav>
+      </div>
+    </header>
+
+      <section class="catalog-section" id="ha-ajami">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · XVII–XIX века</p>
+          <h2 class="section-title">Аджами: рукописная классика</h2>
+          <p class="section-desc">Старейший пласт письменности на языке хауса: тексты, записанные арабской графикой аджами. К этой традиции принадлежат панегирическая поэзия Кацины XVII века, хронисты вроде Мухаммада ибн ас-Саббага и Мухаммада ибн Масани, а также дидактическая поэзия халифата Сокото.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-suka">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абдуллахи Сука</h3>
+                  <p class="author-role">Поэт и учёный Кано · <span class="tabular">XVII век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор из Кано XVII века, которому приписывается старейшее из сохранившихся произведений на языке хауса. Его текст открывает всю письменную традицию хауса — задолго до появления латинской графики и первых печатных романов.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-suka-riwayar-annabi-musa">
+                  <div class="work-row">
+                    <span class="work-code">HA-01.01</span>
+                    <a class="work-link" href="./works/suka-riwayar-annabi-musa.html">Риваяр Аннаби Муса</a>
+                    <span class="work-meta">XVII век · Религиозное повествование</span>
+                  </div>
+                  <p class="work-summary">Повествование о пророке Мусе — старейшее из сохранившихся произведений на языке хауса, созданное в Кано в XVII веке в рукописной традиции аджами.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-asmau">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нана Асмау</h3>
+                  <p class="author-role">Поэтесса и просветительница халифата Сокото · <span class="tabular">1793–1864</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Дочь основателя халифата Сокото Усмана дан Фодио, писавшая на хауса, фульфульде и арабском. Автор дидактических поэм о добродетелях женщин в исламе; одна из крупнейших женщин-писателей Северной Нигерии, чей поэтический корпус включает около пятидесяти четырёх текстов.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-asmau-collected-works">
+                  <div class="work-row">
+                    <span class="work-code">HA-01.02</span>
+                    <a class="work-link" href="./works/asmau-collected-works.html">Собрание сочинений</a>
+                    <span class="work-meta">1793–1864 · Дидактическая поэзия и проза</span>
+                  </div>
+                  <p class="work-summary">Корпус дидактических поэм и прозаических текстов, созданных на трёх языках — хауса, фульфульде и арабском; сохранилось около пятидесяти четырёх произведений.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="ha-contest">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · 1933–1937 годы</p>
+          <h2 class="section-title">Конкурс 1933 года и рождение романа</h2>
+          <p class="section-desc">В конце 1933 года Руперт Ист учредил при Бюро переводов Северной Нигерии литературный конкурс на языке хауса. Победившая «Целебная вода» Абубакара Имама и опубликованное через год «Гандоки» Мухаммаду Белло Кагары стали первыми печатными романами хауса и образцом для всей новой прозы.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-imam">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абубакар Имам</h3>
+                  <p class="author-role">Первый редактор первой хаусанской газеты, классик прозы · <span class="tabular">1911–1981</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Победитель конкурса 1933 года и, по общему признанию, самый влиятельный хаусанский прозаик XX века. Стал первым редактором «Gaskiya Ta Fi Kwabo» — первой газеты на языке хауса — и задал литературный язык, на котором хаусанская проза живёт до сих пор.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-imam-ruwan-bagaja">
+                  <div class="work-row">
+                    <span class="work-code">HA-02.01</span>
+                    <a class="work-link" href="./works/imam-ruwan-bagaja.html">Руван Багаджа («Целебная вода»)</a>
+                    <span class="work-meta">1933 · Философская повесть-путешествие</span>
+                  </div>
+                  <p class="work-summary">Повесть о поисках чудесной «целебной воды», принёсшая автору победу в литературном конкурсе Бюро переводов и открывшая эпоху письменной хаусанской прозы.</p>
+                </li>
+                <li class="work-item" id="work-imam-magana-jari-ce">
+                  <div class="work-row">
+                    <span class="work-code">HA-02.02</span>
+                    <a class="work-link" href="./works/imam-magana-jari-ce.html">Магана Джари Це («Слово — это капитал»)</a>
+                    <span class="work-meta">1937 · Сборник повестей и рассказов</span>
+                  </div>
+                  <p class="work-summary">Книга-феномен, изданная Бюро переводов вслед за «Целебной водой»: сборник увлекательных историй, доказывающих, что меткое слово — подлинное богатство.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-kagara">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мухаммаду Белло Кагара</h3>
+                  <p class="author-role">Педагог и писатель, автор одного из первых хаусанских романов · <span class="tabular">конец XIX в. – XX в.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Учитель и учёный из города Кагара, чей приключенческий роман о сопротивлении колониальному режиму вышел из того же конкурса 1933 года и был опубликован Бюро переводов через год после «Целебной воды».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-kagara-gandoki">
+                  <div class="work-row">
+                    <span class="work-code">HA-02.03</span>
+                    <a class="work-link" href="./works/kagara-gandoki.html">Гандоки</a>
+                    <span class="work-meta">1934 · Приключенческий роман</span>
+                  </div>
+                  <p class="work-summary">История героя Гандоки, противостоящего британскому колониальному режиму, — один из первых печатных романов на языке хауса.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="ha-independence">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1955–конец 1970-х</p>
+          <h2 class="section-title">От независимости к новой волне</h2>
+          <p class="section-desc">Эпоха обретения независимости подарила хаусанской литературе роман будущего премьер-министра Нигерии, первую женщину-романиста и «сильного человека», чья экранизация положила начало хаусанскому видеофильму.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-balewa">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абубакар Тафава Балева</h3>
+                  <p class="author-role">Первый федеральный премьер-министр Нигерии · <span class="tabular">1912–1966</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Учитель и политик, ставший первым федеральным премьер-министром Нигерии. Автор единственного художественного романа — семейной саги, действия которой разворачиваются в хаусанской деревне и Египте.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-balewa-shaihu-umar">
+                  <div class="work-row">
+                    <span class="work-code">HA-03.01</span>
+                    <a class="work-link" href="./works/balewa-shaihu-umar.html">Шайху Умар</a>
+                    <span class="work-meta">1955 · Роман</span>
+                  </div>
+                  <p class="work-summary">Пожилой исламский учёный рассказывает ученику историю своей жизни: сага о вере, работорговле и утраченных родственных связях, простирающаяся от хаусанской деревни до Египта.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-abdulwaheed">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хафсат Абдулвахид</h3>
+                  <p class="author-role">Писательница из Кано, предшественница жанра соайя · <span class="tabular">род. XX век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Писательница из Кано, чей роман 1970 года вышел за два десятилетия до бума «литературы рынка Кано» и сегодня считается предшественником жанра littattafan soyayya — «любовной литературы» хауса.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-abdulwaheed-so-aljannar-duniya">
+                  <div class="work-row">
+                    <span class="work-code">HA-03.02</span>
+                    <a class="work-link" href="./works/abdulwaheed-so-aljannar-duniya.html">Со Альджаннар Дуния («Любовь — земной рай»)</a>
+                    <span class="work-meta">1970 · Любовный роман</span>
+                  </div>
+                  <p class="work-summary">История любви, написанная за двадцать лет до расцвета «литературы рынка Кано» и признанная предшественницей жанра соайя.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-katsina">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Сулайман Ибрахим Кацина</h3>
+                  <p class="author-role">Прозаик «новой волны», чей роман открыл хаусанское кино · <span class="tabular">XX век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор отмеченного наградами романа «Турмин Данья» — одного из четырёх больших романов конца 1970-х — начала 1980-х годов, заново поднявших хаусанскую прозу. Его экранизация 1990 года считается первым хаусанским видеофильмом.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-katsina-turmin-danya">
+                  <div class="work-row">
+                    <span class="work-code">HA-03.03</span>
+                    <a class="work-link" href="./works/katsina-turmin-danya.html">Турмин Данья («Сильный человек»)</a>
+                    <span class="work-meta">конец 1970-х · Социальный роман</span>
+                  </div>
+                  <p class="work-summary">Отмеченный наградами роман о «сильном человеке», в котором повествование время от времени прерывается авторской проповедью и моральным комментарием.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="ha-kano">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1990–1997 годы</p>
+          <h2 class="section-title">Литература рынка Кано</h2>
+          <p class="section-desc">Adabin kasuwar Kano — «литература рынка Кано», также littattafan soyayya, «книги о любви»: массовая проза, продающаяся на рынках и лотках от тысячи до двухсот тысяч экземпляров. Жанр пережил цензурные запреты 2001–2007 годов, а сегодня признаётся исследователями и переводится на другие языки.</p>
+        </div>
+        <div class="authors-grid">
+
+            <article class="author-card" id="author-dabino">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Адо Ахмад Гидан Дабино</h3>
+                  <p class="author-role">Писатель и издатель, главный бестселлер жанра · <span class="tabular">XX–XXI вв.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из самых заметных писателей и издателей Кано, чья книга 1990 года разошлась, по разным подсчётам, более чем двухсоттысячным тиражом — рекорд для всей «литературы рынка Кано». Позднее создал собственную видеостудию и перенёс жанр на экран.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-dabino-in-da-so-da-kauna">
+                  <div class="work-row">
+                    <span class="work-code">HA-04.01</span>
+                    <a class="work-link" href="./works/dabino-in-da-so-da-kauna.html">Ин да Со да Кауна («Где любовь и привязанность»)</a>
+                    <span class="work-meta">1990 · Любовный роман (соайя)</span>
+                  </div>
+                  <p class="work-summary">Двухчастный роман, разошедшийся тиражом свыше двухсот тысяч экземпляров и сделавший автора звездой «литературы рынка Кано».</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-yakubu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Баларара Рамат Якубу</h3>
+                  <p class="author-role">Пионерка жанра соайя · <span class="tabular">род. XX век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Первая женщина-романист «литературы рынка Кано»: её ранние книги 1987 и 1990 годов считаются одними из первых опубликованных произведений жанра. Роман о судьбе девушки, выданной замуж ребёнком, во многом опирается на собственный опыт автора.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-yakubu-alhaki-kwikwiyo-ne">
+                  <div class="work-row">
+                    <span class="work-code">HA-04.02</span>
+                    <a class="work-link" href="./works/yakubu-alhaki-kwikwiyo-ne.html">Алхаки Квиквийо Не («Грех — щенок, который следует за тобой домой»)</a>
+                    <span class="work-meta">1990 · Роман (соайя)</span>
+                  </div>
+                  <p class="work-summary">Домашняя драма о судьбе Раби в мире многожённых домов, интриг и чёрной магии — первый полный хаусанский роман женщины-автора, переведённый на английский язык.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-funtuwa">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Биликису Фунтува</h3>
+                  <p class="author-role">Звезда соайя 1990-х годов · <span class="tabular">XX–XXI вв.</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Одна из самых известных писательниц хаусоязычного мира 1990-х годов. Её романы о женщинах, семье и вере сделали соайя жанром, который читают по всему северу Нигерии и в соседнем Нигере.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-funtuwa-allura-cikin-ruwa">
+                  <div class="work-row">
+                    <span class="work-code">HA-04.03</span>
+                    <a class="work-link" href="./works/funtuwa-allura-cikin-ruwa.html">Аллюра Чикин Рува</a>
+                    <span class="work-meta">1994 · Любовный роман (соайя)</span>
+                  </div>
+                  <p class="work-summary">Роман, закрепивший за авторской репутацию одной из ведущих писательниц жанра середины 1990-х годов.</p>
+                </li>
+                <li class="work-item" id="work-funtuwa-wa-ya-san-gobe">
+                  <div class="work-row">
+                    <span class="work-code">HA-04.04</span>
+                    <a class="work-link" href="./works/funtuwa-wa-ya-san-gobe.html">Ва Я Сан Гобе? («Кто знает завтрашний день?»)</a>
+                    <span class="work-meta">1996 · Любовный роман (соайя)</span>
+                  </div>
+                  <p class="work-summary">Роман о непредсказуемости судьбы, продолживший серию бестселлеров автора в середине 1990-х годов.</p>
+                </li>
+                <li class="work-item" id="work-funtuwa-ki-yarda-da-ni">
+                  <div class="work-row">
+                    <span class="work-code">HA-04.05</span>
+                    <a class="work-link" href="./works/funtuwa-ki-yarda-da-ni.html">Ки Ярда Да Ни («Поверь мне»)</a>
+                    <span class="work-meta">1997 · Любовный роман (соайя)</span>
+                  </div>
+                  <p class="work-summary">Один из поздних бестселлеров автора, завершивший её трилогию романов 1994–1997 годов.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание хаусанской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
